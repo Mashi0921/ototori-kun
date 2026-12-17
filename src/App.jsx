@@ -926,7 +926,7 @@ export default function App() {
                     {pitchHistory.slice(-30).map((p, i) => {
                       const maxRange = 3.0;
                       const normalizedDiff = p.diffSemitones / maxRange;
-                      const barHeightPercent = Math.abs(normalizedDiff) * 100;
+                      const barHeightPercent = Math.min(Math.abs(normalizedDiff) * 50, 50); // 半分の高さが上限（はみ出し防止）
                       const isHigher = p.diffSemitones > 0;
                       let barColor = '#ccc';
                       if (p.diffSemitones > currentDiffObj.tolerance + 1.0) barColor = '#e05050';
