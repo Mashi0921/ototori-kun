@@ -223,7 +223,7 @@ function NoteCard({ midi, rating }) {
 
   if (midi === null) {
     return (
-      <svg width={svgWidth} height={svgHeight} style={{ background: 'white', border: '2px solid #ddd', borderRadius: 8, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', display: 'block', margin: '0 auto' }}>
+      <svg width={200} height={245} viewBox={`0 0 ${svgWidth} ${svgHeight}`} style={{ background: 'white', border: '2px solid #ddd', borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', display: 'block', margin: '0 auto' }}>
         <rect width={svgWidth} height={svgHeight} fill="white" />
         <text x={svgWidth / 2} y={svgHeight / 2} textAnchor="middle" dy="0.3em" fontSize={20} fontWeight="bold" fill="#999">休符</text>
       </svg>
@@ -245,15 +245,15 @@ function NoteCard({ midi, rating }) {
     const stem2 = getStemYRange(enharmonic.note2.midi, y2 || 0);
 
     return (
-      <svg width={svgWidth} height={svgHeight} style={{ background: 'white', border: '2px solid #ddd', borderRadius: 8, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', display: 'block', margin: '0 auto' }}>
+      <svg width={200} height={245} viewBox={`0 0 ${svgWidth} ${svgHeight}`} style={{ background: 'white', border: '2px solid #ddd', borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', display: 'block', margin: '0 auto' }}>
         <rect width={svgWidth} height={svgHeight} fill="white" />
-        {staffLineY.map((lineY, i) => <line key={i} x1={15} y1={lineY} x2={145} y2={lineY} stroke="#ccc" strokeWidth="1" />)}
+        {staffLineY.map((lineY, i) => <line key={i} x1={15} y1={lineY} x2={145} y2={lineY} stroke="#e0e0e0" strokeWidth="1" />)}
         {y1 !== null && <g><circle cx={55} cy={y1} r={noteCircleRadius} fill={noteColor} /><line x1={stemX1} y1={stem1.y1} x2={stemX1} y2={stem1.y2} stroke={noteColor} strokeWidth={stemWidth} /></g>}
         {y2 !== null && <g><circle cx={105} cy={y2} r={noteCircleRadius} fill={noteColor} /><line x1={stemX2} y1={stem2.y1} x2={stemX2} y2={stem2.y2} stroke={noteColor} strokeWidth={stemWidth} /></g>}
         <text x={39} y={135} fontSize={11} fontWeight="bold" fill="#999" textAnchor="end">{enharmonic.note1.accidental}</text>
-        <text x={55} y={145} fontSize={12} fontWeight="bold" fill="#333" textAnchor="middle">{enharmonic.note1.name}</text>
+        <text x={55} y={145} fontSize={15} fontWeight="bold" fill="#333" textAnchor="middle">{enharmonic.note1.name}</text>
         <text x={89} y={135} fontSize={11} fontWeight="bold" fill="#999" textAnchor="end">{enharmonic.note2.accidental}</text>
-        <text x={105} y={145} fontSize={12} fontWeight="bold" fill="#333" textAnchor="middle">{enharmonic.note2.name}</text>
+        <text x={105} y={145} fontSize={15} fontWeight="bold" fill="#333" textAnchor="middle">{enharmonic.note2.name}</text>
         {rating && <g><rect x={12} y={152} width={136} height={38} rx={10} fill={noteColor} opacity={0.16} /><text x={svgWidth / 2} y={179} textAnchor="middle" fontSize={21} fontWeight="bold" fill={noteColor} stroke="#fff" strokeWidth={3} paintOrder="stroke">{rating.label}</text></g>}
       </svg>
     );
@@ -267,12 +267,12 @@ function NoteCard({ midi, rating }) {
   const noteName = midiToNote(midi);
 
   return (
-    <svg width={svgWidth} height={svgHeight} style={{ background: 'white', border: '2px solid #ddd', borderRadius: 8, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', display: 'block', margin: '0 auto' }}>
+    <svg width={200} height={245} viewBox={`0 0 ${svgWidth} ${svgHeight}`} style={{ background: 'white', border: '2px solid #ddd', borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.1)', display: 'block', margin: '0 auto' }}>
       <rect width={svgWidth} height={svgHeight} fill="white" />
-      {staffLineY.map((lineY, i) => <line key={i} x1={15} y1={lineY} x2={145} y2={lineY} stroke="#ccc" strokeWidth="1" />)}
+      {staffLineY.map((lineY, i) => <line key={i} x1={15} y1={lineY} x2={145} y2={lineY} stroke="#e0e0e0" strokeWidth="1" />)}
       <circle cx={80} cy={y} r={noteCircleRadius} fill={noteColor} />
       <line x1={stemX} y1={y1} x2={stemX} y2={y2} stroke={noteColor} strokeWidth={stemWidth} />
-      <text x={svgWidth / 2} y={135} textAnchor="middle" fontSize={16} fontWeight="bold" fill="#333">{noteName}</text>
+      <text x={svgWidth / 2} y={138} textAnchor="middle" fontSize={19} fontWeight="bold" fill="#333">{noteName}</text>
       {rating && <g><rect x={12} y={152} width={136} height={38} rx={10} fill={noteColor} opacity={0.16} /><text x={svgWidth / 2} y={179} textAnchor="middle" fontSize={21} fontWeight="bold" fill={noteColor} stroke="#fff" strokeWidth={3} paintOrder="stroke">{rating.label}</text></g>}
     </svg>
   );
@@ -639,8 +639,8 @@ export default function App() {
 
   // ── スタイル ──────────────────────────────────────────────────────────────
   const section = { marginBottom: 24 };
-  const labelSt = { display: 'block', fontSize: 14, marginBottom: 8, fontWeight: 'bold', color: '#333' };
-  const inputSt = { width: '100%', padding: '10px 12px', fontSize: 16, borderRadius: 6, border: '1px solid #bbb', boxSizing: 'border-box' };
+  const labelSt = { display: 'block', fontSize: 17, marginBottom: 10, fontWeight: 'bold', color: '#333' };
+  const inputSt = { width: '100%', minHeight: 60, padding: '16px 14px', fontSize: 19, borderRadius: 10, border: '2px solid #bbb', boxSizing: 'border-box', background: 'white' };
 
   // ────────────────────────────────────────────────────────────────────────────
   //  管理者画面
@@ -655,7 +655,7 @@ export default function App() {
   if (appMode === 'setup') {
     return (
       <div style={{ padding: 24, maxWidth: 480, margin: '0 auto', fontFamily: 'sans-serif', fontSize: 16 }}>
-        <h1 style={{ fontSize: 20, marginBottom: 28, color: '#222' }}>🎵 音取りくん</h1>
+        <h1 style={{ fontSize: 26, marginBottom: 28, color: '#222', textAlign: 'center' }}>🎵 音取りくん</h1>
 
         {/* 保存完了メッセージ */}
         {savedMsg && (
@@ -680,11 +680,14 @@ export default function App() {
             value={studentId}
             onChange={e => setStudentId(e.target.value)}
             placeholder="例: S001"
-            style={inputSt}
+            style={{ ...inputSt, fontSize: 24, padding: '18px 14px', textAlign: 'center', letterSpacing: 2, fontWeight: 'bold', border: '3px solid #3c7ac8' }}
+            inputMode="text"
             autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
             autoCapitalize="characters"
           />
-          <p style={{ fontSize: 12, color: '#888', marginTop: 6 }}>
+          <p style={{ fontSize: 14, color: '#666', marginTop: 8, textAlign: 'center' }}>
             氏名は入力しないでください。識別番号のみ入力します。
           </p>
         </div>
@@ -698,7 +701,7 @@ export default function App() {
             <select
               value={selectedSongId || ''}
               onChange={e => setSelectedSongId(e.target.value)}
-              style={{ ...inputSt, padding: '10px 12px' }}
+              style={inputSt}
             >
               {songs.map(song => (
                 <option key={song.id} value={song.id}>{song.title}</option>
@@ -713,7 +716,7 @@ export default function App() {
           <select
             value={selectedPart}
             onChange={e => setSelectedPart(e.target.value)}
-            style={{ ...inputSt, padding: '10px 12px' }}
+            style={inputSt}
           >
             <option value="none">判定しない（ピッチ非表示）</option>
             <option value="soprano">ソプラノ</option>
@@ -730,12 +733,14 @@ export default function App() {
                 <button
                   key={d.id}
                   onClick={() => handleDifficultyChange(d.id)}
+                  aria-pressed={difficulty === d.id}
                   style={{
-                    flex: 1, padding: '12px 0', fontSize: 18,
-                    background: difficulty === d.id ? '#3ca83c' : '#eee',
-                    color: difficulty === d.id ? 'white' : '#333',
-                    border: 'none', borderRadius: 6, cursor: 'pointer',
-                    fontWeight: difficulty === d.id ? 'bold' : 'normal',
+                    flex: 1, minHeight: 68, padding: '16px 0', fontSize: 30, lineHeight: 1.2,
+                    background: difficulty === d.id ? '#ff9800' : '#f0f0f0',
+                    color: difficulty === d.id ? 'white' : '#aaa',
+                    border: difficulty === d.id ? '3px solid #e65100' : '3px solid #ddd', borderRadius: 12, cursor: 'pointer',
+                    fontWeight: 'bold',
+                    boxShadow: difficulty === d.id ? '0 3px 8px rgba(230,81,0,0.4)' : 'none',
                     transition: 'all 0.2s',
                   }}
                 >
@@ -752,9 +757,10 @@ export default function App() {
             onClick={handleStartSession}
             disabled={!studentId.trim() || !isReady}
             style={{
-              width: '100%', padding: '16px 0', fontSize: 18,
+              width: '100%', minHeight: 72, padding: '22px 0', fontSize: 23,
               background: (studentId.trim() && isReady) ? '#3c7ac8' : '#ccc',
-              color: 'white', border: 'none', borderRadius: 8,
+              color: 'white', border: 'none', borderRadius: 14,
+              boxShadow: (studentId.trim() && isReady) ? '0 4px 12px rgba(60,122,200,0.45)' : 'none',
               cursor: (studentId.trim() && isReady) ? 'pointer' : 'not-allowed',
               fontWeight: 'bold', transition: 'background 0.2s',
             }}
@@ -762,7 +768,7 @@ export default function App() {
             {!isReady && songs.length > 0 ? '⏳ 音源を読み込み中...' : '▶ 練習を開始する'}
           </button>
           {!studentId.trim() && (
-            <p style={{ fontSize: 12, color: '#c00', marginTop: 6, textAlign: 'center' }}>
+            <p style={{ fontSize: 15, fontWeight: 'bold', color: '#c00', marginTop: 10, textAlign: 'center' }}>
               識別番号を入力してから開始してください。
             </p>
           )}
@@ -790,6 +796,21 @@ export default function App() {
   // ────────────────────────────────────────────────────────────────────────────
   return (
     <div style={{ padding: 24, maxWidth: 480, margin: '0 auto', fontFamily: 'sans-serif', fontSize: 16 }}>
+      {/* 子ども向け：スライダーのつまみを大きく掴みやすくする */}
+      <style>{`
+        input[type="range"].kid-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; background: transparent; touch-action: none; cursor: pointer; }
+        input[type="range"].kid-slider::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: #cfd8dc; }
+        input[type="range"].kid-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -12px; border-radius: 50%; background: #3c7ac8; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+        input[type="range"].kid-slider::-moz-range-track { height: 10px; border-radius: 5px; background: #cfd8dc; }
+        input[type="range"].kid-slider::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: #3c7ac8; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+        input[type="range"].kid-slider-own::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: #a5d6a7; }
+        input[type="range"].kid-slider-own::-webkit-slider-thumb { width: 44px; height: 44px; margin-top: -15px; background: #2e7d32; }
+        input[type="range"].kid-slider-own::-moz-range-track { height: 14px; border-radius: 7px; background: #a5d6a7; }
+        input[type="range"].kid-slider-own::-moz-range-thumb { width: 38px; height: 38px; background: #2e7d32; }
+        input[type="range"].kid-slider-sub { opacity: 0.75; }
+        input[type="range"].kid-slider-sub::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -9px; background: #90a4ae; }
+        input[type="range"].kid-slider-sub::-moz-range-thumb { width: 22px; height: 22px; background: #90a4ae; }
+      `}</style>
 
       {/* セッション情報バナー */}
       <div style={{ background: '#e3f2fd', border: '1px solid #90caf9', borderRadius: 8, padding: '10px 16px', marginBottom: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
@@ -828,12 +849,14 @@ export default function App() {
                   <button
                     key={d.id}
                     onClick={() => handleDifficultyChange(d.id)}
+                    aria-pressed={difficulty === d.id}
                     style={{
-                      flex: 1, padding: '12px 0', fontSize: 18,
-                      background: difficulty === d.id ? '#3ca83c' : '#eee',
-                      color: difficulty === d.id ? 'white' : '#333',
-                      border: 'none', borderRadius: 6, cursor: 'pointer',
-                      fontWeight: difficulty === d.id ? 'bold' : 'normal',
+                      flex: 1, minHeight: 68, padding: '16px 0', fontSize: 30, lineHeight: 1.2,
+                      background: difficulty === d.id ? '#ff9800' : '#f0f0f0',
+                      color: difficulty === d.id ? 'white' : '#aaa',
+                      border: difficulty === d.id ? '3px solid #e65100' : '3px solid #ddd', borderRadius: 12, cursor: 'pointer',
+                      fontWeight: 'bold',
+                      boxShadow: difficulty === d.id ? '0 3px 8px rgba(230,81,0,0.4)' : 'none',
                       transition: 'all 0.2s',
                     }}
                   >
@@ -845,11 +868,11 @@ export default function App() {
           )}
 
           {/* 再生 / 停止ボタン */}
-          <div style={section}>
-            <button onClick={handlePlayPause} style={{ marginRight: 8, padding: '12px 28px', fontSize: 16 }}>
+          <div style={{ ...section, display: 'flex', gap: 12 }}>
+            <button onClick={handlePlayPause} style={{ flex: 2, minHeight: 72, padding: '18px 0', fontSize: 24, fontWeight: 'bold', background: isPlaying ? '#ff9800' : '#3ca83c', color: 'white', border: 'none', borderRadius: 14, cursor: 'pointer', boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }}>
               {isPlaying ? '⏸ 一時停止' : '▶ 再生'}
             </button>
-            <button onClick={handleStop} style={{ padding: '12px 28px', fontSize: 16 }}>
+            <button onClick={handleStop} style={{ flex: 1, minHeight: 72, padding: '18px 0', fontSize: 20, fontWeight: 'bold', background: '#eceff1', color: '#37474f', border: '2px solid #b0bec5', borderRadius: 14, cursor: 'pointer' }}>
               ⏹ 停止
             </button>
           </div>
@@ -864,7 +887,7 @@ export default function App() {
                 return (
                   <div style={section}>
                     <NoteCard midi={targetMidi} rating={rating} />
-                    <div style={{ margin: '12px auto 0', maxWidth: 320, background: rating ? rating.color : '#bbb', color: 'white', fontSize: 26, fontWeight: 'bold', textAlign: 'center', padding: '12px 16px', borderRadius: 12, transition: 'background 0.15s' }}>
+                    <div style={{ margin: '12px auto 0', maxWidth: 360, background: rating ? rating.color : '#bbb', color: 'white', fontSize: 29, fontWeight: 'bold', textAlign: 'center', padding: '16px', borderRadius: 14, transition: 'background 0.15s' }}>
                       {rating ? rating.label : '♪ うたってみよう'}
                     </div>
                   </div>
@@ -977,11 +1000,12 @@ export default function App() {
 
           {/* 再生位置スライダー */}
           <div style={section}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 6, color: '#555' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 16, fontWeight: 'bold', marginBottom: 4, color: '#37474f' }}>
               <span>{formatTime(currentTime)}</span>
               <span>{formatTime(duration)}</span>
             </div>
             <input
+              className="kid-slider"
               type="range" min={0} max={duration} step={0.5}
               value={Math.min(currentTime, duration)}
               onChange={handleSeekChange}
@@ -991,16 +1015,24 @@ export default function App() {
           </div>
 
           {/* トラック音量スライダー */}
-          {TRACKS.map(t => (
-            <div key={t.id} style={section}>
-              <span style={labelSt}>{t.label}: {volumes[t.id] === -40 ? '最小' : `${volumes[t.id]} dB`}</span>
+          {TRACKS.map(t => {
+            const isOwnPart = t.id === selectedPart;
+            return (
+            <div key={t.id} style={isOwnPart ? { ...section, background: '#e8f5e9', border: '2px solid #a5d6a7', borderRadius: 12, padding: '14px 16px 8px' } : { ...section, padding: '0 16px' }}>
+              <span style={isOwnPart
+                ? { display: 'block', fontSize: 19, marginBottom: 6, fontWeight: 'bold', color: '#2e7d32' }
+                : { display: 'block', fontSize: 14, marginBottom: 4, fontWeight: 'bold', color: '#78909c' }}>
+                {isOwnPart ? `🎤 じぶんのパート（${t.label}）` : t.label}: {volumes[t.id] === -40 ? '最小' : `${volumes[t.id]} dB`}
+              </span>
               <input
+                className={isOwnPart ? 'kid-slider kid-slider-own' : 'kid-slider kid-slider-sub'}
                 type="range" min={-40} max={6} step={1}
                 value={volumes[t.id]}
                 onChange={e => handleVolumeChange(t.id, Number(e.target.value))}
               />
             </div>
-          ))}
+            );
+          })}
         </>
       )}
 
@@ -1009,9 +1041,9 @@ export default function App() {
         <button
           onClick={handleEndSession}
           style={{
-            width: '100%', padding: '14px 0', fontSize: 16,
+            width: '100%', minHeight: 68, padding: '18px 0', fontSize: 20,
             background: '#e53935', color: 'white', border: 'none',
-            borderRadius: 8, cursor: 'pointer', fontWeight: 'bold',
+            borderRadius: 14, cursor: 'pointer', fontWeight: 'bold',
           }}
         >
           ✅ 練習を終了してデータを保存する
